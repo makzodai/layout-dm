@@ -31,4 +31,9 @@ echo "ADDITIONAL_ARGS=${ADDITIONAL_ARGS}"
 
 SHARED_DEFAULT_ARGS="--multirun +experiment=${EXPERIMENT} fid_weight_dir=${FID_WEIGHTS_DIR} job_dir=${JOB_DIR} dataset=${DATASET} dataset.dir=${DATA_DIR} data.num_workers=${VCPU} seed=${SEEDS}"
 
-poetry run python -m trainer.main ${SHARED_DEFAULT_ARGS} ${ADDITIONAL_ARGS}
+# Use CLI entrypoint installed via uv editable install; falls back to python -m if not found
+if command -v layoutdm-train >/dev/null 2>&1; then
+    layoutdm-train ${SHARED_DEFAULT_ARGS} ${ADDITIONAL_ARGS}
+else
+    python -m trainer.trainer.main ${SHARED_DEFAULT_ARGS} ${ADDITIONAL_ARGS}
+fi

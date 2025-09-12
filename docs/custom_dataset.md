@@ -1,6 +1,6 @@
 # Training on custom dataset
 
-Note: Please run all the scripts at the root of this project to make sure to invoke `poetry` command.
+Note: Please run all the scripts at the root of this project after activating the virtualenv created by `uv`.
 
 ### 1. Make a config file for the dataset
 
@@ -34,7 +34,7 @@ DATASET_DIR
 Following [LayoutGAN++](https://arxiv.org/abs/2108.00871), we compute FID during and after the training of LayoutDM for validation and testing, respectively. In order to do so, we first train a Transformer-based model that can extract discriminative layout features, which is used to compute the FID. This is done by:
 
 ```bash
-poetry run python3 src/trainer/trainer/fid/train.py <DATASET_YAML_PATH> --out_dir <FID_WEIGHT_DIR>
+python src/trainer/trainer/fid/train.py <DATASET_YAML_PATH> --out_dir <FID_WEIGHT_DIR>
 ```
 
 After the training, modify `FID_WEIGHT_DIR` in [global_config.py](../src/trainer/trainer/global_configs.py), so that the trained weights are used for FID computation later.
@@ -42,7 +42,7 @@ After the training, modify `FID_WEIGHT_DIR` in [global_config.py](../src/trainer
 ### (4. Clustering coordinates of layouts)
 If one wants to apply adaptive quantization for position and size tokens, please first conduct clustering.
 ```bash
-poetry run python3 bin/clustering_coordinates.py <DATASET_YAML_PATH> <ALGORITHM> --result_dir <KMEANS_WEIGHT_ROOT>
+python bin/clustering_coordinates.py <DATASET_YAML_PATH> <ALGORITHM> --result_dir <KMEANS_WEIGHT_ROOT>
 ```
 
 After the clustering, modify `KMEANS_WEIGHT_ROOT` in [global_config.py](../src/trainer/trainer/global_configs.py), so that the cluster centroids are loaded later.

@@ -30,35 +30,9 @@ unzip layoutdm_starter.zip
 ```
 
 ### Requirements
-We check the reproducibility under this environment.
-- Python3.7
-- CUDA 11.3
-- [PyTorch](https://pytorch.org/get-started/locally/) 1.10
-
-We recommend using Poetry (all settings and dependencies in [pyproject.toml](pyproject.toml)).
-Pytorch-geometry provides independent pre-build wheel for a *combination* of PyTorch and CUDA version (see [PyG:Installation](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html
-) for details). If your environment does not match the one above, please update the dependencies.
-
-
-### How to install
-1. Install poetry (see [official docs](https://python-poetry.org/docs/)). We recommend to make a virtualenv and install poetry inside it.
-
-```bash
-curl -sSL https://install.python-poetry.org | python3 -
-```
-
-2. Install dependencies (it may be slow..)
-
-```bash
-poetry install
-```
-
-3. Download resources and unzip
-
-``` bash
-wget https://github.com/CyberAgentAILab/layout-dm/releases/download/v1.0.0/layoutdm_starter.zip
-unzip layoutdm_starter.zip
-```
+- Python 3.10+ (tested with 3.12)
+- PyTorch 2.4.x (CPU or CUDA 12.1)
+- See [PyG install matrix](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html) for GPU-specific wheels.
 
 The data is decompressed to the following structure:
 ```
@@ -88,9 +62,9 @@ bash bin/train.sh rico25 layoutdm
 Note that for training/testing, style of the arguments is `key=value` because we use hydra, unlike popular `--key value` (e.g., [argparse](https://docs.python.org/3/library/argparse.html)).
 
 ### Testing
-
+With the CLI installed by uv editable install:
 ```bash
-poetry run python3 -m src.trainer.trainer.test \
+layoutdm-test \
     cond=<COND> \
     job_dir=<JOB_DIR> \
     result_dir=<RESULT_DIR> \
@@ -98,9 +72,9 @@ poetry run python3 -m src.trainer.trainer.test \
 ```
 `<COND>` can be: (unconditional, c, cwh, partial, refinement, relation)
 
-For example, if you want to test the provided LayoutDM model on `C->S+P`, the command is as follows:
+For example, if you want to test the provided LayoutDM model on `C->S+P`:
 ```
-poetry run python3 -m src.trainer.trainer.test cond=c dataset_dir=./download/datasets job_dir=./download/pretrained_weights/layoutdm_rico result_dir=tmp/dummy_results
+layoutdm-test cond=c dataset_dir=./download/datasets job_dir=./download/pretrained_weights/layoutdm_rico result_dir=tmp/dummy_results
 ```
 
 Please refer to [TestConfig](src/trainer/trainer/hydra_configs.py#L12) for more options available.
@@ -110,7 +84,7 @@ Below are some popular options for <ADDITIONAL_ARGS>
 
 ### Evaluation
 ```bash
-poetry run python3 eval.py <RESULT_DIR>
+python eval.py <RESULT_DIR>
 ```
 
 ## Citation
