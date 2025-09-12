@@ -5,6 +5,30 @@ Please refer to [project page](https://cyberagentailab.github.io/layout-dm/) or 
 ## Setup
 Here we describe the setup required for the model training and evaluation.
 
+### Quick install with uv (recommended)
+We provide scripts to install dependencies using `uv` with modern Python and PyTorch, without Poetry.
+
+CPU-only:
+```bash
+bash bin/uv-install-cpu.sh
+```
+
+GPU (CUDA 12.1):
+```bash
+bash bin/uv-install-gpu.sh
+```
+
+This will create `.venv/`, install PyTorch 2.4.1 and matching PyG wheels, and install the project in editable mode. After install, activate the env:
+```bash
+source .venv/bin/activate
+```
+
+Then download resources and unzip (same as before):
+```bash
+wget https://github.com/CyberAgentAILab/layout-dm/releases/download/v1.0.0/layoutdm_starter.zip
+unzip layoutdm_starter.zip
+```
+
 ### Requirements
 We check the reproducibility under this environment.
 - Python3.7
